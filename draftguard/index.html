@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DraftGuard — Offline Form Draft Recovery &amp; Text Snippets for Chrome &amp; Edge</title>
+  <meta name="description" content="Never lose typed text in your browser again. DraftGuard auto-saves non-sensitive form drafts locally for 1-click crash recovery and expands text snippets offline." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/draftguard/" />
+  <meta property="og:title" content="DraftGuard — Recover Lost Form Text Offline" />
+  <meta property="og:description" content="Privacy-first Chrome &amp; Edge extension that saves textarea drafts locally and skips passwords, cards, SSNs, and OTPs." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/draftguard/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DraftGuard",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Microsoft Edge",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Offline browser form draft recovery and text snippet expander with zero telemetry."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --accent-soft:rgba(16,185,129,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:32px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:var(--accent-soft); color:#6ee7b7; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+    h1 { font-size:2.1rem; line-height:1.18; margin:12px 0; }
+    h2 { font-size:1.25rem; margin:0 0 10px; color:#6ee7b7; }
+    .lead { color:var(--muted); font-size:1.03rem; margin:0 0 22px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+    .btn { background:var(--accent); color:#041f18; font-weight:700; padding:10px 18px; border-radius:10px; text-decoration:none; border:none; cursor:pointer; font-size:0.92rem; }
+    .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    textarea { width:100%; min-height:130px; background:#09101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.96rem; font-family:inherit; }
+    .status { font-size:0.84rem; color:#6ee7b7; margin:8px 0 10px; }
+    ul { margin:8px 0 0; padding-left:20px; color:var(--muted); }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#6ee7b7; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../sheetsnap/">SheetSnap</a>
+        <a href="../cleanredact/">CleanRedact</a>
+        <a href="../govready/">GovReady</a>
+        <a href="../privacy/">Privacy</a>
+      </div>
+    </nav>
+
+    <span class="pill">Chrome &amp; Edge Extension &bull; Free + $9.99 Once</span>
+    <h1>Never Lose Typed Form Text in Your Browser Again</h1>
+    <p class="lead">DraftGuard automatically backs up non-sensitive text boxes and rich-text editors locally on your computer — so an accidental refresh, closed tab, or browser crash never wipes out a long reply or application.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="https://chromewebstore.google.com/detail/pckbkglbpmdhmnenkjfnlefmndcbimmi" rel="noopener">Chrome Web Store (In Review)</a>
+      <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/search/DraftGuard" rel="noopener">Microsoft Edge Add-ons (In Review)</a>
+    </div>
+
+    <section class="card">
+      <h2>Free In-Browser Demo: Crash-Proof Scratchpad</h2>
+      <p style="color:var(--muted);margin-top:0;">Type anything below, then hit <strong>Refresh Page</strong> (F5). Your draft stays right here in your browser's local storage — nothing is sent to any server.</p>
+      <textarea id="demoPad" placeholder="Start typing an email, support ticket, or form answer..."></textarea>
+      <div class="status" id="saveStatus">Ready (local-only auto-save active)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="copyBtn" type="button">Copy Draft</button>
+        <button class="btn btn-ghost" id="clearBtn" type="button">Clear Scratchpad</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Why People Use DraftGuard Instead of Cloud Auto-Save</h2>
+      <ul>
+        <li><strong>Skips sensitive inputs automatically:</strong> never captures passwords, credit cards, CVVs, SSNs, or one-time codes.</li>
+        <li><strong>Zero network calls:</strong> drafts stay strictly inside local browser storage on your machine.</li>
+        <li><strong>Offline text snippets:</strong> expand reusable replies and templates across sites with zero subscription.</li>
+        <li><strong>One-time Lifetime Pro ($9.99):</strong> unlimited draft history, custom snippet packs, and backup/export.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>FAQ: How to Recover Lost Text After Refreshing a Tab</h2>
+      <p><strong>Can Chrome recover a form after a refresh without an extension?</strong><br /><span style="color:var(--muted);">Usually no — most web apps clear React/Vue inputs and rich-text editors on refresh or session timeout. DraftGuard saves snapshots locally as you type so you can restore the latest draft in one click.</span></p>
+      <p><strong>Does DraftGuard need broad access to all websites?</strong><br /><span style="color:var(--muted);">It only saves fields locally on pages where you actively type, never sends data externally, and never touches password or payment fields.</span></p>
+    </section>
+
+    <footer>&copy; 2026 LocalTools Studio &middot; <a href="../privacy/">Privacy Policy</a> &middot; Support: connerlivingston@gmail.com</footer>
+  </div>
+  <script>
+    const key = 'draftguard_web_demo_v1';
+    const pad = document.getElementById('demoPad');
+    const status = document.getElementById('saveStatus');
+    const saved = localStorage.getItem(key);
+    if (saved) { pad.value = saved; status.textContent = 'Restored your saved draft from local storage.'; }
+    pad.addEventListener('input', () => {
+      localStorage.setItem(key, pad.value);
+      status.textContent = 'Saved locally at ' + new Date().toLocaleTimeString();
+    });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pad.value);
+      status.textContent = 'Copied to clipboard.';
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      localStorage.removeItem(key);
+      pad.value = '';
+      status.textContent = 'Scratchpad cleared.';
+    });
+  </script>
+</body>
+</html>
