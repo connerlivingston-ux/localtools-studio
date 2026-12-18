@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://connerlivingston-ux.github.io/localtools-studio/sitemap.xml
