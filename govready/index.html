@@ -3,28 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GovReady Binder — Support</title>
+  <title>GovReady Binder — Free SAM.gov Renewal Checklist &amp; Offline iOS App</title>
+  <meta name="description" content="Free offline SAM.gov renewal and SDVOSB readiness checklist. GovReady Binder for iPhone tracks documents, fills PDF AcroForms locally, and exports 1-page Capability Statement PDFs." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/govready/" />
+  <meta property="og:title" content="GovReady Binder — GovCon Prep &amp; PDF Form Filler for iPhone" />
+  <meta property="og:description" content="Private, offline iOS binder for federal contracting readiness, plus a free interactive SAM.gov renewal checklist." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/govready/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GovReady Binder",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "iOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Independent, offline iOS binder for small-business federal contracting readiness, local document tracking, on-device PDF form filling, and 1-page Capability Statement PDF export."
+  }
+  </script>
   <style>
     :root { color-scheme: light; }
+    * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f5; color: #12211d; line-height: 1.55; }
-    header { background: #0e4d3e; color: #fff; padding: 40px 20px 32px; border-bottom: 4px solid #e8b838; }
-    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { background: #0e4d3e; color: #fff; padding: 38px 20px 30px; border-bottom: 4px solid #e8b838; }
+    main { max-width: 780px; margin: 0 auto; padding: 26px 20px 60px; }
     h1 { margin: 0 0 8px; font-size: 2rem; }
-    .kicker { color: #fdf3d1; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 6px; }
-    .sub { color: #d8e7e2; margin: 0; max-width: 640px; }
+    .kicker { color: #fdf3d1; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 6px; }
+    .sub { color: #d8e7e2; margin: 0 0 16px; max-width: 640px; }
+    .cta { display: inline-block; background: #e8b838; color: #2a1d00; font-weight: 700; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 0.92rem; }
     .card { background: #fff; border: 1px solid #e0e5e3; border-radius: 12px; padding: 22px; margin-bottom: 18px; }
     h2 { margin: 0 0 10px; font-size: 1.15rem; color: #0f624f; }
     a { color: #0f624f; font-weight: 600; }
-    .note { background: #fdf3d1; border: 1px solid #e8c96b; border-radius: 10px; padding: 14px 16px; color: #5b3b00; font-size: 0.92rem; }
+    .note { background: #fdf3d1; border: 1px solid #e8c96b; border-radius: 10px; padding: 14px 16px; color: #5b3b00; font-size: 0.9rem; margin-bottom: 18px; }
+    .bar { height: 10px; background: #eaefed; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+    .fill { height: 100%; background: #0f624f; width: 0%; transition: width .2s; }
+    .chk { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid #eaefed; cursor: pointer; font-size: 0.94rem; }
+    .chk input { margin-top: 4px; width: 17px; height: 17px; accent-color: #0f624f; }
+    .btn-sm { background: #e1efea; color: #0a473a; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.85rem; margin-top: 12px; }
     footer { color: #5d6b67; font-size: 0.85rem; margin-top: 28px; }
   </style>
 </head>
 <body>
   <header>
-    <div style="max-width:760px;margin:0 auto;">
-      <p class="kicker">LocalTools Studio</p>
+    <div style="max-width:780px;margin:0 auto;">
+      <p class="kicker"><a href="../" style="color:#fdf3d1;text-decoration:none;">LocalTools Studio</a> &middot; iOS App</p>
       <h1>GovReady Binder</h1>
-      <p class="sub">A private, offline iOS binder for small-business federal contracting readiness, document tracking, and on-device PDF form filling.</p>
+      <p class="sub">A private, offline iOS binder for small-business federal contracting readiness, document tracking, on-device PDF AcroForm filling, and 1-page Capability Statement PDF exports.</p>
+      <span class="cta">App Store (iOS) — In Review</span>
     </div>
   </header>
   <main>
@@ -32,7 +57,16 @@
       <strong>Independent App Notice:</strong> GovReady Binder is not affiliated with, endorsed by, or an official service of the U.S. government, SAM.gov, the VA, the SBA, or any federal, state, or local agency.
     </div>
 
-    <div class="card" style="margin-top:18px;">
+    <div class="card">
+      <h2>Free Interactive SAM.gov Renewal &amp; SDVOSB Readiness Checklist</h2>
+      <p style="margin:0;color:#5d6b67;font-size:0.9rem;">Progress saves privately in your browser (zero accounts, zero uploads). <strong id="pct">0% complete</strong></p>
+      <div class="bar"><div class="fill" id="barFill"></div></div>
+      <div id="list"></div>
+      <button class="btn-sm" id="copyChk" type="button">Copy Checklist Summary</button>
+      <button class="btn-sm" id="resetChk" type="button" style="background:#f4f6f5;margin-left:8px;">Reset</button>
+    </div>
+
+    <div class="card">
       <h2>Support &amp; Questions</h2>
       <p>Email: <a href="mailto:connerlivingston@gmail.com?subject=GovReady%20Binder%20Support">connerlivingston@gmail.com</a></p>
       <p>Please include your iPhone model, iOS version, and a short description of what you saw so we can help quickly.</p>
@@ -41,7 +75,7 @@
     <div class="card">
       <h2>Common Questions</h2>
       <p><strong>Where is my business data stored?</strong><br />All business profile details, checklists, documents, attached files, contacts, and opportunities are stored locally on your iPhone. GovReady Binder does not run a cloud database or upload your PDFs.</p>
-      <p><strong>Is Lifetime Pro a subscription?</strong><br />No. GovReady Lifetime Pro is a single one-time non-consumable purchase handled by Apple. There are no renewals or recurring charges. Tap <em>Restore Purchases</em> on the Lifetime Pro or Settings screen anytime on your Apple Account.</p>
+      <p><strong>Is Lifetime Pro a subscription?</strong><br />No. GovReady Lifetime Pro ($19.99 USD) is a single one-time non-consumable purchase handled by Apple. There are no renewals or recurring charges. Tap <em>Restore Purchases</em> anytime on your Apple Account.</p>
       <p><strong>Do I need Apple Intelligence?</strong><br />No. Core binder tools, on-device PDF AcroForm auto-filling, 1-page Capability Statement PDF export, and structured readiness tools work offline on every supported iPhone. Apple Intelligence rewriting is an optional enhancement on devices running iOS 26+.</p>
       <p><strong>How do I delete all my data?</strong><br />Open Settings inside the app and tap <em>Erase All Local Data</em>, or delete the app from your device.</p>
     </div>
@@ -53,5 +87,52 @@
 
     <footer>&copy; 2026 LocalTools Studio.</footer>
   </main>
+  <script>
+    const items = [
+      'Confirm legal business name, physical address, and entity type match IRS records',
+      'Verify active UEI and CAGE code inside SAM.gov',
+      'Review primary and secondary NAICS codes against target solicitations',
+      'Verify Electronic Business & Government Business Points of Contact',
+      'Double-check EFT/banking details directly inside SAM.gov (never store in third-party notes)',
+      'Review Reps & Certs and annual small-business size status',
+      'Confirm General Liability / COI expiration dates are current',
+      'Update 1-page Capability Statement PDF with recent past performance',
+      'Gather DD-214, operating agreement, and ownership control docs if pursuing SBA VetCert / SDVOSB',
+      'Set a calendar reminder 45 days before your annual SAM.gov renewal date'
+    ];
+    const key = 'govready_sam_checklist_v1';
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+    const list = document.getElementById('list');
+    function render() {
+      list.innerHTML = '';
+      let done = 0;
+      items.forEach((label, i) => {
+        if (state[i]) done++;
+        const row = document.createElement('label');
+        row.className = 'chk';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!state[i];
+        cb.onchange = () => { state[i] = cb.checked; localStorage.setItem(key, JSON.stringify(state)); render(); };
+        const span = document.createElement('span');
+        span.textContent = label;
+        row.appendChild(cb);
+        row.appendChild(span);
+        list.appendChild(row);
+      });
+      const pct = Math.round((done / items.length) * 100);
+      document.getElementById('pct').textContent = pct + '% complete (' + done + '/' + items.length + ')';
+      document.getElementById('barFill').style.width = pct + '%';
+    }
+    document.getElementById('copyChk').onclick = async () => {
+      const txt = items.map((t, i) => (state[i] ? '[x] ' : '[ ] ') + t).join('\n');
+      await navigator.clipboard.writeText('SAM.gov & SDVOSB Readiness Checklist\n\n' + txt);
+      document.getElementById('copyChk').textContent = 'Copied!';
+      setTimeout(() => document.getElementById('copyChk').textContent = 'Copy Checklist Summary', 1500);
+    };
+    document.getElementById('resetChk').onclick = () => { state = {}; localStorage.removeItem(key); render(); };
+    render();
+  </script>
 </body>
 </html>
