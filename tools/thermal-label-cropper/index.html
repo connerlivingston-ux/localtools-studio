@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eBay, Poshmark &amp; Etsy 8.5×11" to 4×6" Thermal Label Crop Guide — Rollo, Zebra &amp; MUNBYN</title>
+  <meta name="description" content="Exact 8.5×11 to 4×6 thermal shipping label crop coordinates and printer scaling settings for eBay, Poshmark, Etsy, Mercari, Rollo, Zebra, MUNBYN, Nelko, and DYMO 4XL." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/thermal-label-cropper/" />
+  <meta property="og:title" content="eBay, Poshmark &amp; Etsy 4×6 Thermal Label Crop Guide" />
+  <meta property="og:description" content="Stop printing blurry barcodes. Exact crop coordinates and 100% Actual Size printer settings for Rollo, Zebra, MUNBYN, and Nelko." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/thermal-label-cropper/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "4x6 Thermal Label Crop Guide & Printer Settings",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Interactive 8.5x11 to 4x6 shipping label crop guide and thermal printer setup reference for eBay, Etsy, Poshmark, Mercari, Rollo, Zebra, and MUNBYN."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:rgba(16,185,129,.14); color:#6ee7b7; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; }
+    h1 { font-size:2rem; line-height:1.2; margin:12px 0; }
+    h2 { font-size:1.2rem; margin:0 0 10px; color:#6ee7b7; }
+    .lead { color:var(--muted); font-size:1.02rem; margin:0 0 22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .tab-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .tab { background:#09101c; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:0.84rem; cursor:pointer; }
+    .tab.active { border-color:var(--accent); background:rgba(16,185,129,.15); color:#6ee7b7; }
+    .grid { display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:center; }
+    @media (max-width:620px) { .grid { grid-template-columns:1fr; } }
+    .sheet { position:relative; width:170px; height:220px; background:#f8fafc; border-radius:6px; border:2px solid #334155; }
+    .crop { position:absolute; border:2.5px dashed var(--amber); background:rgba(16,185,129,.22); border-radius:4px; transition:all .2s; }
+    code { background:#09101c; padding:2px 6px; border-radius:5px; color:#e2e8f0; }
+    .btn { display:inline-block; background:var(--accent); color:#041f18; font-weight:700; padding:10px 16px; border-radius:10px; text-decoration:none; font-size:0.9rem; }
+    .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border); margin-left:8px; }
+    ul { margin:8px 0 0; padding-left:20px; color:var(--muted); }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#6ee7b7; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../labelsnap/">LabelSnap</a>
+        <a href="../html-table-to-excel/">Table Converter</a>
+        <a href="../panama-shift-calculator/">Shift Calc</a>
+        <a href="../sam-gov-renewal-calculator/">SAM Calc</a>
+      </div>
+    </nav>
+
+    <span class="pill">Free Seller Guide &bull; Zero Uploads</span>
+    <h1>eBay, Poshmark, Etsy &amp; Mercari 8.5×11" to 4×6" Label Crop Guide</h1>
+    <p class="lead">Fix shrunken, blurry, or clipped thermal shipping labels in seconds. Preview exact marketplace crop regions and recommended printer settings before you print.</p>
+
+    <section class="card">
+      <h2>1. Marketplace Crop Presets (8.5×11" PDF &rarr; 4×6" Thermal)</h2>
+      <div class="tab-row" id="marketBtns">
+        <button class="tab active" type="button" data-m="ebay">eBay / USPS</button>
+        <button class="tab" type="button" data-m="ups">eBay / UPS &amp; FedEx</button>
+        <button class="tab" type="button" data-m="posh">Poshmark</button>
+        <button class="tab" type="button" data-m="etsy">Etsy / Mercari</button>
+        <button class="tab" type="button" data-m="bottom">2-Up Bottom Label</button>
+      </div>
+      <div class="grid">
+        <div class="sheet"><div class="crop" id="cropBox"></div></div>
+        <div>
+          <p id="mTitle" style="margin-top:0;font-weight:700;font-size:1.05rem;"></p>
+          <p style="color:var(--muted);margin:6px 0;" id="mDesc"></p>
+          <p style="color:var(--muted);margin:6px 0;">PDF Target Box: <code>288 × 432 pt (4.00" × 6.00")</code> vector output</p>
+          <p style="color:var(--muted);margin:6px 0;">Orientation: <code id="mRot">0° / Portrait</code></p>
+          <p style="margin-bottom:0;"><strong style="color:#6ee7b7;">Tip:</strong> <span id="mTip" style="color:var(--muted);"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Thermal Printer Scaling Fix (Stop Blurry Barcodes)</h2>
+      <div class="tab-row" id="printerBtns">
+        <button class="tab active" type="button" data-p="rollo">Rollo</button>
+        <button class="tab" type="button" data-p="zebra">Zebra LP2844 / ZP450</button>
+        <button class="tab" type="button" data-p="munbyn">MUNBYN / Nelko</button>
+        <button class="tab" type="button" data-p="dymo">DYMO 4XL</button>
+      </div>
+      <div id="printerInfo" style="color:var(--muted);"></div>
+    </section>
+
+    <section class="card" style="border-color:var(--accent);">
+      <h2>Crop Shipping Labels in 1 Click — 100% Offline</h2>
+      <p style="color:var(--muted);margin-top:0;">Never upload buyer home addresses to random PDF websites. <strong style="color:var(--text);">LabelSnap</strong> performs true vector PDF cropping strictly inside your browser — free for single labels &amp; 2-page PDFs, or $9.99 once for unlimited batch merging &amp; 2-up auto-split.</p>
+      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/epibopkdhkjmlljepeddajlbjoicpdln" rel="noopener">Install LabelSnap on Edge Add-ons</a>
+      <a class="btn btn-ghost" href="../../labelsnap/">Learn More &rarr;</a>
+    </section>
+
+    <footer>
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../labelsnap/">LabelSnap</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+  <script>
+    const markets = {
+      ebay: { left:'3%', bottom:'50%', width:'47%', height:'47%', title:'eBay / USPS (Top-Left / Top Half)', desc:'Standard USPS PDF label printed on US Letter 8.5×11" with receipt/fold space on the bottom half.', rot:'0° or 90° (Portrait 4×6)', tip:'Crop tightly around the outer border box so the USPS tracking barcode fills the full 4-inch width.' },
+      ups: { left:'3%', bottom:'49%', width:'94%', height:'48%', title:'eBay / UPS & FedEx Wide Label', desc:'Wide top-half landscape label layout commonly returned by UPS, FedEx, and Pirate Ship fold-over PDFs.', rot:'Rotate 90° to fill 4×6', tip:'Use 90° rotation so wide landscape labels map crisply to vertical 4×6 thermal rolls.' },
+      posh: { left:'2%', bottom:'50%', width:'48%', height:'47%', title:'Poshmark Priority Mail Label', desc:'Poshmark emails a half-sheet USPS Priority label in the upper quadrant.', rot:'0° Portrait', tip:'In Poshmark Account Settings you can also switch default label size to 4×6 for future orders.' },
+      etsy: { left:'4%', bottom:'48%', width:'92%', height:'48%', title:'Etsy / Mercari Letter Sheet', desc:'Upper-half sheet label with packing slip or blank space below.', rot:'0° or 90°', tip:'Always crop out the blank bottom half instead of printing Fit-to-Page.' },
+      bottom: { left:'3%', bottom:'3%', width:'47%', height:'47%', title:'2-Up Bottom Half Label', desc:'Extracts the second label placed on the lower half of an 8.5×11" PDF sheet.', rot:'0° Portrait', tip:'LabelSnap Batch Pro auto-splits 2-up sheets into separate 4×6" pages automatically.' }
+    };
+    const printers = {
+      rollo: '<strong>Rollo Wireless / USB:</strong> Paper size <code>4 × 6 in (100 × 150 mm)</code> · Scale <code>100% / Actual Size</code> · Speed <code>4 in/s</code> · Darkness <code>8–10</code>. Turn OFF "Fit to Printable Area".',
+      zebra: '<strong>Zebra LP2844 / ZP450 (203 DPI):</strong> Paper size <code>4.00 × 6.00 in</code> · Dithering <code>None</code> (keeps barcodes razor sharp) · Darkness <code>10–14</code> · Scale <code>Actual Size</code>.',
+      munbyn: '<strong>MUNBYN / Nelko (203 or 300 DPI):</strong> Select <code>4×6 in (101.6 × 152.4 mm)</code> in Print Preferences · Margins <code>0</code> · Disable <em>Auto-Rotate</em> if cropping manually.',
+      dymo: '<strong>DYMO LabelWriter 4XL:</strong> Choose paper type <code>1744907 4 in × 6 in</code> · Scale <code>100%</code> · Never use "Shrink to Fit" (causes USPS scanners to reject blurry barcodes).'
+    };
+    function setMarket(id) {
+      const m = markets[id];
+      const box = document.getElementById('cropBox');
+      box.style.left = m.left; box.style.bottom = m.bottom; box.style.width = m.width; box.style.height = m.height;
+      document.getElementById('mTitle').textContent = m.title;
+      document.getElementById('mDesc').textContent = m.desc;
+      document.getElementById('mRot').textContent = m.rot;
+      document.getElementById('mTip').textContent = m.tip;
+      document.querySelectorAll('#marketBtns .tab').forEach(b => b.classList.toggle('active', b.dataset.m === id));
+    }
+    function setPrinter(id) {
+      document.getElementById('printerInfo').innerHTML = printers[id];
+      document.querySelectorAll('#printerBtns .tab').forEach(b => b.classList.toggle('active', b.dataset.p === id));
+    }
+    document.getElementById('marketBtns').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setMarket(b.dataset.m); });
+    document.getElementById('printerBtns').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setPrinter(b.dataset.p); });
+    setMarket('ebay'); setPrinter('rollo');
+  </script>
+</body>
+</html>
