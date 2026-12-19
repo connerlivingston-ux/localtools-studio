@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free SAM.gov Annual Renewal Date Calculator &amp; 45-Day Prep Timeline</title>
+  <meta name="description" content="Calculate your exact SAM.gov renewal prep dates (60, 45, 30, and 14 days before expiration) and export calendar reminders as an .ics file. Free, offline, zero sign-up." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/sam-gov-renewal-calculator/" />
+  <meta property="og:title" content="Free SAM.gov Annual Renewal Date Calculator &amp; .ics Reminders" />
+  <meta property="og:description" content="Avoid lapsed federal contracting registrations. Calculate 60/45/30/14-day prep milestones and export calendar reminders offline." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/sam-gov-renewal-calculator/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SAM.gov Annual Renewal Date Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free offline calculator generating 60-day, 45-day, 30-day, and 14-day SAM.gov renewal preparation dates with .ics calendar reminder export."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --gold:#e8b838; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:rgba(232,184,56,.18); color:#fde68a; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; }
+    h1 { font-size:2rem; line-height:1.2; margin:12px 0; }
+    h2 { font-size:1.2rem; margin:0 0 10px; color:#fde68a; }
+    .lead { color:var(--muted); font-size:1.02rem; margin:0 0 22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .note { background:rgba(232,184,56,.12); border:1px solid rgba(232,184,56,.45); border-radius:10px; padding:12px 15px; font-size:0.86rem; color:#fde68a; margin-bottom:18px; }
+    label { display:block; font-size:0.8rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+    input[type="date"] { background:#09101c; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:10px 12px; font-size:0.98rem; width:240px; max-width:100%; }
+    .btn { background:var(--gold); color:#2b1d00; font-weight:700; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; text-decoration:none; font-size:0.9rem; display:inline-block; }
+    .timeline { display:grid; gap:10px; margin-top:16px; }
+    .step { background:#09101c; border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+    .step strong { color:var(--text); }
+    .step .dt { color:#fde68a; font-weight:700; font-family:ui-monospace,Consolas,monospace; }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#fde68a; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../govready/">GovReady App</a>
+        <a href="../panama-shift-calculator/">Shift Calc</a>
+        <a href="../thermal-label-cropper/">Label Cropper</a>
+        <a href="../html-table-to-excel/">Table Converter</a>
+      </div>
+    </nav>
+
+    <span class="pill">Free GovCon Tool &bull; 100% Offline</span>
+    <h1>Free SAM.gov Annual Renewal Date Calculator</h1>
+    <p class="lead">A lapsed SAM.gov registration can pause invoicing and block contract awards. Enter your annual expiration date below to generate a 4-step preparation timeline and download calendar reminders.</p>
+
+    <div class="note">
+      <strong>Independent Tool Notice:</strong> Not affiliated with, endorsed by, or an official service of the U.S. government, SAM.gov, the VA, or the SBA. Always submit renewals directly at SAM.gov (never pay third parties for free federal registration).
+    </div>
+
+    <section class="card">
+      <label for="expDate">Your SAM.gov Expiration Date</label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <input id="expDate" type="date" value="2027-06-15" />
+        <button class="btn" id="dlIcs" type="button">Download .ics Reminders</button>
+        <span id="daysBadge" style="color:#6ee7b7;font-size:0.9rem;font-weight:700;"></span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="card" style="border-color:var(--gold);">
+      <h2>Track Documents, Fill PDF Forms &amp; Export Capability Statements Offline</h2>
+      <p style="color:var(--muted);margin-top:0;"><strong style="color:var(--text);">GovReady Binder</strong> for iPhone keeps your UEI, CAGE code, NAICS codes, COI expirations, DD-214/SDVOSB prep docs, on-device PDF AcroForm auto-filler, and 1-page Capability Statement PDF generator strictly offline on your phone. $19.99 once for Lifetime Pro — zero subscriptions.</p>
+      <a class="btn" href="../../govready/">Open GovReady Binder &amp; Checklist &rarr;</a>
+    </section>
+
+    <footer>
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../govready/">GovReady Binder</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+  <script>
+    const MILESTONES = [
+      { days: 60, title: '60-Day Entity Check', desc: 'Confirm legal name, physical address, UEI, CAGE, and active NAICS codes match IRS records.' },
+      { days: 45, title: '45-Day Renewal Window', desc: 'Gather updated COIs, banking details, and start your official renewal directly on SAM.gov.' },
+      { days: 30, title: '30-Day Review & Reps/Certs', desc: 'Double-check Electronic & Government Business POCs, size status, and submit renewal.' },
+      { days: 14, title: '14-Day Final Safety Check', desc: 'Verify SAM.gov status shows Active with next year’s expiration date (avoid last-minute validation delays).' }
+    ];
+    const pad = (n) => String(n).padStart(2, '0');
+    const fmtCompact = (dt) => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+    const fmtHuman = (dt) => dt.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+
+    function compute() {
+      const val = document.getElementById('expDate').value || '2027-06-15';
+      const [y,m,d] = val.split('-').map(Number);
+      const exp = new Date(y, m - 1, d);
+      const today = new Date(); today.setHours(0,0,0,0);
+      const diffDays = Math.round((exp - today) / 86400000);
+      const items = MILESTONES.map((ms) => {
+        const dt = new Date(exp); dt.setDate(dt.getDate() - ms.days);
+        return { ...ms, dt };
+      });
+      return { exp, diffDays, items };
+    }
+
+    function render() {
+      const { diffDays, items } = compute();
+      document.getElementById('daysBadge').textContent = diffDays >= 0 ? `${diffDays} days until expiration` : `Expired ${Math.abs(diffDays)} days ago`;
+      document.getElementById('timeline').innerHTML = items.map((it) => `
+        <div class="step">
+          <div><strong>${it.title}</strong><div style="color:var(--muted);font-size:0.86rem;">${it.desc}</div></div>
+          <div class="dt">${fmtHuman(it.dt)}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('dlIcs').addEventListener('click', () => {
+      const { exp, items } = compute();
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//LocalTools Studio//SAM Renewal Calculator//EN',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:SAM.gov Renewal Prep'
+      ];
+      items.forEach((it, i) => {
+        const end = new Date(it.dt); end.setDate(end.getDate() + 1);
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:govready-sam-${fmtCompact(it.dt)}-${i}@localtools-studio`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART;VALUE=DATE:${fmtCompact(it.dt)}`);
+        lines.push(`DTEND;VALUE=DATE:${fmtCompact(end)}`);
+        lines.push(`SUMMARY:SAM.gov ${it.title}`);
+        lines.push(`DESCRIPTION:${it.desc} (Expiration: ${fmtHuman(exp)})`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'sam-gov-renewal-reminders.ics';
+      a.click();
+    });
+
+    document.getElementById('expDate').addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
