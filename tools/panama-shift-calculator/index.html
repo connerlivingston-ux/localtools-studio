@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free 2-2-3 Panama, 3/4 &amp; 4/4 Shift Schedule Calculator (2026–2027) — Export .ics</title>
+  <meta name="description" content="Free offline shift rotation calculator for 2-2-3 Panama, 3-on/4-off, 4-on/4-off, weekly, and biweekly schedules. Preview workdays, count shifts, and export a ready-to-import .ics calendar." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/panama-shift-calculator/" />
+  <meta property="og:title" content="Free 2-2-3 Panama Shift Schedule Calculator &amp; .ics Exporter" />
+  <meta property="og:description" content="Generate 1, 3, or 6 months of rotating shifts (2-2-3 Panama, 3/4, 4/4) in seconds and download an Apple/Google Calendar .ics file completely offline." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/panama-shift-calculator/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2-2-3 Panama Shift Schedule Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free offline calculator for 2-2-3 Panama, 3-on/4-off, and 4-on/4-off rotating shift schedules with RFC 5545 .ics calendar export."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --accent:#0e7c72; --accent-hi:#2dd4bf; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:rgba(14,124,114,.25); color:#5eead4; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; }
+    h1 { font-size:2rem; line-height:1.2; margin:12px 0; }
+    h2 { font-size:1.2rem; margin:0 0 10px; color:#5eead4; }
+    .lead { color:var(--muted); font-size:1.02rem; margin:0 0 22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.04em; }
+    select, input { width:100%; background:#09101c; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 10px; font-size:0.9rem; }
+    .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    .btn { background:#10b981; color:#041f18; font-weight:700; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; text-decoration:none; font-size:0.9rem; display:inline-block; }
+    .btn-gold { background:var(--amber); color:#2b1d00; }
+    .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 8px; font-size:0.92rem; }
+    .stats strong { color:#5eead4; }
+    .month-block { margin-top:18px; }
+    .month-title { font-weight:800; font-size:1rem; margin:0 0 8px; color:var(--text); }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .dow { text-align:center; font-size:0.72rem; color:var(--muted); font-weight:700; padding-bottom:3px; }
+    .day { border:1px solid var(--border); border-radius:8px; background:#09101c; padding:6px 4px; text-align:center; font-size:0.76rem; color:var(--muted); min-height:46px; }
+    .day.blank { background:transparent; border-color:transparent; }
+    .day.on { background:rgba(14,124,114,.42); border-color:#2dd4bf; color:#f0fdfa; font-weight:700; }
+    .day .tag { display:block; font-size:0.64rem; margin-top:2px; opacity:0.9; }
+    .cta-box { background:linear-gradient(135deg,rgba(14,124,114,.28),rgba(17,28,46,.95)); border:1px solid #2dd4bf; }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../syncora/">Syncora App</a>
+        <a href="../thermal-label-cropper/">Label Cropper</a>
+        <a href="../html-table-to-excel/">Table Converter</a>
+        <a href="../sam-gov-renewal-calculator/">SAM Calculator</a>
+      </div>
+    </nav>
+
+    <span class="pill">Free Online Tool &bull; 100% Offline &bull; Zero Sign-Up</span>
+    <h1>Free 2-2-3 Panama, 3-on/4-off &amp; 4-on/4-off Shift Schedule Calculator</h1>
+    <p class="lead">Map out rotating 12-hour nurse, EMT, fire, law enforcement, or warehouse shifts for 2026–2027 and download a ready-to-import <code>.ics</code> file for Apple Calendar, Google Calendar, or Outlook.</p>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="pattern">Rotation Pattern</label>
+          <select id="pattern">
+            <option value="panama223">2-2-3 Panama (14-day cycle)</option>
+            <option value="threeOnFourOff">3 on / 4 off (7-day cycle)</option>
+            <option value="fourOnFourOff">4 on / 4 off (8-day cycle)</option>
+            <option value="weekly">Weekly (same day)</option>
+            <option value="biweekly">Biweekly (every 14 days)</option>
+          </select>
+        </div>
+        <div>
+          <label for="startDate">First Shift Start Date</label>
+          <input id="startDate" type="date" value="2026-12-21" />
+        </div>
+        <div>
+          <label for="months">Duration</label>
+          <select id="months">
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+          </select>
+        </div>
+        <div>
+          <label for="shiftLabel">Shift Title</label>
+          <input id="shiftLabel" type="text" value="Day Shift" maxlength="40" />
+        </div>
+        <div>
+          <label for="startTime">Start Time</label>
+          <input id="startTime" type="time" value="07:00" />
+        </div>
+        <div>
+          <label for="endTime">End Time (Overnight OK)</label>
+          <input id="endTime" type="time" value="19:00" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="dlIcs" type="button">Download .ics Calendar File</button>
+        <span id="status" style="color:#5eead4;font-size:0.86rem;"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="calendars"></div>
+    </section>
+
+    <section class="card cta-box">
+      <h2>Want Automatic Lock-Screen Wake-Ups &amp; Crew Sharing?</h2>
+      <p style="margin:0 0 12px;color:var(--muted);">Exporting an <code>.ics</code> is great for viewing your shifts — <strong style="color:var(--text);">Syncora Calendar</strong> for iPhone turns your rotation into automatic <strong style="color:var(--text);">iOS 26 AlarmKit wake-up alarms</strong>, shares schedules privately via offline QR code, and finds Common Days Off with your partner or crew. One-time $9.99 Lifetime Pro, zero subscriptions.</p>
+      <a class="btn btn-gold" href="../../syncora/">Explore Syncora Calendar &rarr;</a>
+    </section>
+
+    <section class="card">
+      <h2>How the 2-2-3 Panama Schedule Works</h2>
+      <p style="color:var(--muted);margin-top:0;">The Panama (Pitman) schedule repeats every 14 days: <strong>2 days ON, 2 OFF, 3 ON, 2 OFF, 2 ON, 3 OFF</strong>. You work 7 of every 14 days and automatically get a 3-day weekend every other week — making it one of the most popular 12-hour shift schedules for hospitals, EMS, dispatch, and manufacturing.</p>
+      <p style="color:var(--muted);margin-bottom:0;"><strong>Overnight night shifts:</strong> If your End Time is earlier than your Start Time (e.g., <code>19:00</code> to <code>07:00</code>), the exported <code>.ics</code> automatically rolls the end date to the next morning.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../syncora/">Syncora Calendar</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+  <script>
+    const PATTERNS = {
+      panama223: (d) => [0,1,4,5,6,9,10].includes(d % 14),
+      threeOnFourOff: (d) => (d % 7) < 3,
+      fourOnFourOff: (d) => (d % 8) < 4,
+      weekly: (d) => (d % 7) === 0,
+      biweekly: (d) => (d % 14) === 0
+    };
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+    const ymdCompact = (dt) => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+    const escIcs = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+
+    function compute() {
+      const startStr = document.getElementById('startDate').value || '2026-12-21';
+      const [y,m,d] = startStr.split('-').map(Number);
+      const start = new Date(y, m - 1, d);
+      const months = Number(document.getElementById('months').value || 3);
+      const pattern = document.getElementById('pattern').value;
+      const fn = PATTERNS[pattern] || PATTERNS.panama223;
+      const end = new Date(start.getFullYear(), start.getMonth() + months, start.getDate() - 1);
+
+      const shifts = [];
+      const shiftSet = new Set();
+      let idx = 0;
+      for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1), idx++) {
+        if (fn(idx)) {
+          const copy = new Date(cur);
+          shifts.push(copy);
+          shiftSet.add(ymd(copy));
+        }
+      }
+      return { start, end, totalDays: idx, shifts, shiftSet };
+    }
+
+    function render() {
+      const { start, end, totalDays, shifts, shiftSet } = compute();
+      const label = document.getElementById('shiftLabel').value.trim() || 'Shift';
+      const sTime = document.getElementById('startTime').value || '07:00';
+      const eTime = document.getElementById('endTime').value || '19:00';
+      const offDays = totalDays - shifts.length;
+      document.getElementById('stats').innerHTML =
+        `<div><strong>${shifts.length}</strong> shifts ON</div><div><strong>${offDays}</strong> days OFF</div><div>Range: <strong>${ymd(start)}</strong> to <strong>${ymd(end)}</strong></div>`;
+
+      const container = document.getElementById('calendars');
+      container.innerHTML = '';
+      let mCur = new Date(start.getFullYear(), start.getMonth(), 1);
+      const mEnd = new Date(end.getFullYear(), end.getMonth(), 1);
+      const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      while (mCur <= mEnd) {
+        const block = document.createElement('div');
+        block.className = 'month-block';
+        const title = document.createElement('div');
+        title.className = 'month-title';
+        title.textContent = mCur.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        block.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'cal-grid';
+        dows.forEach((w) => {
+          const el = document.createElement('div');
+          el.className = 'dow';
+          el.textContent = w;
+          grid.appendChild(el);
+        });
+        const firstDow = mCur.getDay();
+        for (let b = 0; b < firstDow; b++) {
+          const blank = document.createElement('div');
+          blank.className = 'day blank';
+          grid.appendChild(blank);
+        }
+        const daysInMonth = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 0).getDate();
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDt = new Date(mCur.getFullYear(), mCur.getMonth(), day);
+          const key = ymd(cellDt);
+          const isOn = shiftSet.has(key);
+          const cell = document.createElement('div');
+          cell.className = 'day' + (isOn ? ' on' : '');
+          cell.innerHTML = `${day}<span class="tag">${isOn ? escIcs(label).slice(0,9) : 'OFF'}</span>`;
+          grid.appendChild(cell);
+        }
+        block.appendChild(grid);
+        container.appendChild(block);
+        mCur = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 1);
+      }
+      document.getElementById('status').textContent = `Previewing ${sTime}–${eTime} (${eTime <= sTime ? 'overnight' : 'same day'})`;
+    }
+
+    document.getElementById('dlIcs').addEventListener('click', () => {
+      const { shifts } = compute();
+      const title = document.getElementById('shiftLabel').value.trim() || 'Shift';
+      const sTime = document.getElementById('startTime').value || '07:00';
+      const eTime = document.getElementById('endTime').value || '19:00';
+      const [sh, sm] = sTime.split(':').map(Number);
+      const [eh, em] = eTime.split(':').map(Number);
+      const overnight = (eh * 60 + em) <= (sh * 60 + sm);
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//LocalTools Studio//Panama Shift Calculator//EN',
+        'CALSCALE:GREGORIAN',
+        `X-WR-CALNAME:${escIcs(title)} Rotation`
+      ];
+      shifts.forEach((dt, i) => {
+        const endDt = new Date(dt);
+        if (overnight) endDt.setDate(endDt.getDate() + 1);
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:syncora-calc-${ymdCompact(dt)}-${i}@localtools-studio`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART:${ymdCompact(dt)}T${pad(sh)}${pad(sm)}00`);
+        lines.push(`DTEND:${ymdCompact(endDt)}T${pad(eh)}${pad(em)}00`);
+        lines.push(`SUMMARY:${escIcs(title)}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+
+      const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'shift-rotation.ics';
+      a.click();
+      document.getElementById('status').textContent = `Downloaded shift-rotation.ics (${shifts.length} shifts)!`;
+    });
+
+    ['pattern','startDate','months','shiftLabel','startTime','endTime'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', render);
+      document.getElementById(id).addEventListener('input', render);
+    });
+    render();
+  </script>
+</body>
+</html>
