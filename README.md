@@ -22,7 +22,7 @@ Zero accounts. Zero cloud tracking. Zero subscriptions — optional one-time Lif
 
 | App | Description | Price (Once) | Status |
 | :--- | :--- | :---: | :--- |
-| **[Syncora Calendar](https://connerlivingston-ux.github.io/localtools-studio/syncora/)** | Offline shift & life calendar with iOS 26 AlarmKit wake-ups, 2-2-3 Panama / 3-4 / 4-4 rotations, QR crew sharing & `.ics` export | Free · $9.99 | App Store — In Review |
+| **[Syncora Calendar](https://connerlivingston-ux.github.io/localtools-studio/syncora/)** | Offline shift & life calendar with iOS 26 AlarmKit wake-ups, 2-2-3 Panama / 3-4 / 4-4 rotations, QR crew sharing & `.ics` export | Free · $9.99 | [Download on the App Store](https://apps.apple.com/app/id6779418395) |
 | **[GovReady Binder](https://connerlivingston-ux.github.io/localtools-studio/govready/)** | Independent offline GovCon binder for SAM.gov prep, local file attachments, PDF AcroForm auto-fill & 1-page Capability Statement PDFs | Free · $19.99 | [Download on the App Store](https://apps.apple.com/app/id6780022562) |
 
 ## Free In-Browser Tools (Zero Install, 100% Offline)
