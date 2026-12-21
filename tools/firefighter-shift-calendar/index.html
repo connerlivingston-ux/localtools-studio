@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Firefighter &amp; EMS 24/48, 48/96 &amp; Kelly Shift Calendar Generator (2026–2027)</title>
+  <meta name="description" content="Free offline 24/48 (A/B/C shift), 48/96, and 24/48 with Kelly Day firefighter and EMS shift calendar generator. Preview full months and download a ready-to-import .ics calendar." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/firefighter-shift-calendar/" />
+  <meta property="og:title" content="Free 24/48 &amp; 48/96 Firefighter Shift Calendar Generator (.ics)" />
+  <meta property="og:description" content="Generate A/B/C 24/48, 48/96, or 24/48 Kelly Day shift calendars for up to 12 months and export straight to Apple/Google Calendar offline." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/firefighter-shift-calendar/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Firefighter & EMS 24/48 and 48/96 Shift Calendar Generator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free offline generator for 24/48, 48/96, and 24/48 Kelly Day firefighter and EMS shift calendars with RFC 5545 .ics export."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --accent:#0e7c72; --accent-hi:#2dd4bf; --amber:#f59e0b; --fire:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:rgba(239,68,68,.18); color:#fca5a5; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; }
+    h1 { font-size:2rem; line-height:1.2; margin:12px 0; }
+    h2 { font-size:1.2rem; margin:0 0 10px; color:#5eead4; }
+    .lead { color:var(--muted); font-size:1.02rem; margin:0 0 22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.04em; }
+    select, input { width:100%; background:#09101c; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 10px; font-size:0.9rem; }
+    .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    .btn { background:#10b981; color:#041f18; font-weight:700; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; text-decoration:none; font-size:0.9rem; display:inline-block; }
+    .btn-gold { background:var(--amber); color:#2b1d00; }
+    .btn-outline { background:transparent; color:#5eead4; border:1px solid #2dd4bf; }
+    .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 8px; font-size:0.92rem; }
+    .stats strong { color:#fca5a5; }
+    .month-block { margin-top:18px; }
+    .month-title { font-weight:800; font-size:1rem; margin:0 0 8px; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .dow { text-align:center; font-size:0.72rem; color:var(--muted); font-weight:700; padding-bottom:3px; }
+    .day { border:1px solid var(--border); border-radius:8px; background:#09101c; padding:6px 4px; text-align:center; font-size:0.76rem; color:var(--muted); min-height:46px; }
+    .day.blank { background:transparent; border-color:transparent; }
+    .day.on { background:rgba(239,68,68,.28); border-color:#f87171; color:#fef2f2; font-weight:700; }
+    .day.kelly { background:rgba(245,158,11,.22); border-color:#fbbf24; color:#fef3c7; font-weight:700; }
+    .day .tag { display:block; font-size:0.64rem; margin-top:2px; opacity:0.95; }
+    .cta-box { background:linear-gradient(135deg,rgba(14,124,114,.3),rgba(17,28,46,.95)); border:1px solid #2dd4bf; }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../syncora/">Syncora App</a>
+        <a href="../panama-shift-calculator/">Panama 2-2-3</a>
+        <a href="../dupont-shift-schedule/">DuPont 28-Day</a>
+        <a href="../couples-common-days-off/">Couples Off Finder</a>
+      </div>
+    </nav>
+
+    <span class="pill">Fire &amp; EMS Tool &bull; 100% Offline &bull; Zero Sign-Up</span>
+    <h1>Free 24/48, 48/96 &amp; Kelly Shift Calendar Generator</h1>
+    <p class="lead">Build your A, B, or C shift rotation in seconds — complete with continuous 24-hour or 48-hour calendar events ready to import into Apple Calendar, Google Calendar, or Outlook.</p>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="pattern">Shift Schedule</label>
+          <select id="pattern">
+            <option value="2448">24 / 48 (A/B/C Shift — 1 ON, 2 OFF)</option>
+            <option value="4896">48 / 96 (2 ON, 4 OFF)</option>
+            <option value="2448kelly">24 / 48 + Kelly Day (every 9th shift off)</option>
+          </select>
+        </div>
+        <div>
+          <label for="startDate">First Shift Start Date</label>
+          <input id="startDate" type="date" value="2026-12-21" />
+        </div>
+        <div>
+          <label for="months">Duration</label>
+          <select id="months">
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
+          </select>
+        </div>
+        <div>
+          <label for="shiftLabel">Shift Name</label>
+          <input id="shiftLabel" type="text" value="A-Shift" maxlength="32" />
+        </div>
+        <div>
+          <label for="startTime">Relief / Start Time</label>
+          <input id="startTime" type="time" value="07:00" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="dlIcs" type="button">Download .ics Calendar File</button>
+        <span id="status" style="color:#5eead4;font-size:0.86rem;"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="calendars"></div>
+    </section>
+
+    <section class="card cta-box">
+      <h2>Get Lock-Screen AlarmKit Wake-Ups &amp; Share Your Shift With Family</h2>
+      <p style="margin:0 0 14px;color:var(--muted);"><strong style="color:var(--text);">Syncora Calendar</strong> for iPhone gives firefighters, paramedics, and EMTs automatic <strong style="color:var(--text);">iOS 26 AlarmKit wake-up alarms</strong> with 5 custom tones, offline QR schedule sharing with your spouse/crew, and a Common Days Off finder — no accounts, no monthly subscription ($9.99 one-time Lifetime Pro).</p>
+      <a class="btn btn-gold" href="https://apps.apple.com/app/id6779418395" rel="noopener">Download Syncora on the App Store</a>
+      <a class="btn btn-outline" href="../../syncora/" style="margin-left:8px;">Learn More &rarr;</a>
+    </section>
+
+    <section class="card">
+      <h2>FAQ: 24/48 vs. 48/96 vs. Kelly Day</h2>
+      <p style="color:var(--muted);margin-top:0;"><strong>24/48:</strong> Three platoons (A, B, C) rotate 24 hours ON duty followed by 48 hours OFF duty (~56 hours/week average without Kelly).</p>
+      <p style="color:var(--muted);"><strong>48/96:</strong> Work two consecutive 24-hour shifts (48 hours ON) followed by 4 full days (96 hours) OFF — popular for reducing commutes and giving long recovery blocks.</p>
+      <p style="color:var(--muted);margin-bottom:0;"><strong>Kelly Day:</strong> A scheduled day off every 9th shift (every 27 days on a 24/48 cycle) to lower average weekly hours and prevent burnout.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../syncora/">Syncora Calendar</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+  <script>
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+    const ymdCompact = (dt) => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+    const escIcs = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+
+    function compute() {
+      const pat = document.getElementById('pattern').value;
+      const startStr = document.getElementById('startDate').value || '2026-12-21';
+      const [y,m,d] = startStr.split('-').map(Number);
+      const start = new Date(y, m - 1, d);
+      const months = Number(document.getElementById('months').value || 3);
+      const end = new Date(start.getFullYear(), start.getMonth() + months, start.getDate() - 1);
+
+      const dayMap = new Map();
+      const blocks = [];
+      let workDays = 0;
+      let kellyDays = 0;
+      let idx = 0;
+      let shiftCounter = 0;
+
+      for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1), idx++) {
+        const dt = new Date(cur);
+        const key = ymd(dt);
+        if (pat === '2448') {
+          if (idx % 3 === 0) {
+            dayMap.set(key, 'on');
+            blocks.push({ start: dt, hours: 24 });
+            workDays++;
+          }
+        } else if (pat === '2448kelly') {
+          if (idx % 3 === 0) {
+            shiftCounter++;
+            if (shiftCounter % 9 === 0) {
+              dayMap.set(key, 'kelly');
+              kellyDays++;
+            } else {
+              dayMap.set(key, 'on');
+              blocks.push({ start: dt, hours: 24 });
+              workDays++;
+            }
+          }
+        } else if (pat === '4896') {
+          const pos = idx % 6;
+          if (pos === 0 || pos === 1) {
+            dayMap.set(key, 'on');
+            workDays++;
+            if (pos === 0) blocks.push({ start: dt, hours: 48 });
+          }
+        }
+      }
+      return { start, end, totalDays: idx, dayMap, blocks, workDays, kellyDays };
+    }
+
+    function render() {
+      const { start, end, totalDays, dayMap, workDays, kellyDays } = compute();
+      const label = document.getElementById('shiftLabel').value.trim() || 'A-Shift';
+      const sTime = document.getElementById('startTime').value || '07:00';
+      const offDays = totalDays - workDays - kellyDays;
+      const kellyPart = kellyDays ? `<div><strong>${kellyDays}</strong> Kelly day${kellyDays === 1 ? '' : 's'}</div>` : '';
+      document.getElementById('stats').innerHTML =
+        `<div><strong>${workDays}</strong> duty days (${workDays * 24} hrs)</div>${kellyPart}<div><strong>${offDays}</strong> days OFF</div><div>Range: <strong>${ymd(start)}</strong> to <strong>${ymd(end)}</strong></div>`;
+
+      const container = document.getElementById('calendars');
+      container.innerHTML = '';
+      let mCur = new Date(start.getFullYear(), start.getMonth(), 1);
+      const mEnd = new Date(end.getFullYear(), end.getMonth(), 1);
+      const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      while (mCur <= mEnd) {
+        const block = document.createElement('div');
+        block.className = 'month-block';
+        const title = document.createElement('div');
+        title.className = 'month-title';
+        title.textContent = mCur.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        block.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'cal-grid';
+        dows.forEach((w) => {
+          const el = document.createElement('div'); el.className = 'dow'; el.textContent = w; grid.appendChild(el);
+        });
+        for (let b = 0; b < mCur.getDay(); b++) {
+          const blank = document.createElement('div'); blank.className = 'day blank'; grid.appendChild(blank);
+        }
+        const dim = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 0).getDate();
+        for (let day = 1; day <= dim; day++) {
+          const cellDt = new Date(mCur.getFullYear(), mCur.getMonth(), day);
+          const state = dayMap.get(ymd(cellDt));
+          const cell = document.createElement('div');
+          cell.className = 'day' + (state === 'on' ? ' on' : state === 'kelly' ? ' kelly' : '');
+          const tag = state === 'on' ? escIcs(label).slice(0,9) : state === 'kelly' ? 'KELLY' : 'OFF';
+          cell.innerHTML = `${day}<span class="tag">${tag}</span>`;
+          grid.appendChild(cell);
+        }
+        block.appendChild(grid);
+        container.appendChild(block);
+        mCur = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 1);
+      }
+      document.getElementById('status').textContent = `Relief time: ${sTime}`;
+    }
+
+    document.getElementById('dlIcs').addEventListener('click', () => {
+      const { blocks, dayMap } = compute();
+      const title = document.getElementById('shiftLabel').value.trim() || 'A-Shift';
+      const sTime = document.getElementById('startTime').value || '07:00';
+      const [sh, sm] = sTime.split(':').map(Number);
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//LocalTools Studio//Firefighter Shift Calendar//EN',
+        'CALSCALE:GREGORIAN',
+        `X-WR-CALNAME:${escIcs(title)} Duty Calendar`
+      ];
+      blocks.forEach((b, i) => {
+        const endDt = new Date(b.start);
+        endDt.setHours(sh + b.hours, sm, 0, 0);
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:syncora-fire-${ymdCompact(b.start)}-${i}@localtools-studio`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART:${ymdCompact(b.start)}T${pad(sh)}${pad(sm)}00`);
+        lines.push(`DTEND:${ymdCompact(endDt)}T${pad(endDt.getHours())}${pad(endDt.getMinutes())}00`);
+        lines.push(`SUMMARY:${escIcs(title)} (${b.hours}h)`);
+        lines.push('END:VEVENT');
+      });
+      dayMap.forEach((val, key) => {
+        if (val !== 'kelly') return;
+        const [y,m,d] = key.split('-').map(Number);
+        const startD = new Date(y, m - 1, d);
+        const endD = new Date(y, m - 1, d + 1);
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:syncora-kelly-${ymdCompact(startD)}@localtools-studio`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART;VALUE=DATE:${ymdCompact(startD)}`);
+        lines.push(`DTEND;VALUE=DATE:${ymdCompact(endD)}`);
+        lines.push(`SUMMARY:Kelly Day (${escIcs(title)})`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'firefighter-shift-calendar.ics';
+      a.click();
+      document.getElementById('status').textContent = `Downloaded firefighter-shift-calendar.ics (${blocks.length} shifts)!`;
+    });
+
+    ['pattern','startDate','months','shiftLabel','startTime'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', render);
+      document.getElementById(id).addEventListener('input', render);
+    });
+    render();
+  </script>
+</body>
+</html>
