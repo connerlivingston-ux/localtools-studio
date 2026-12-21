@@ -28,6 +28,9 @@ Zero accounts. Zero cloud tracking. Zero subscriptions — optional one-time Lif
 ## Free In-Browser Tools (Zero Install, 100% Offline)
 
 - **[2-2-3 Panama, 3/4 & 4/4 Shift Schedule Calculator](https://connerlivingston-ux.github.io/localtools-studio/tools/panama-shift-calculator/)** — Generate 1–6 months of rotating shifts and export `.ics`.
+- **[Firefighter & EMS 24/48, 48/96 & Kelly Shift Calendar](https://connerlivingston-ux.github.io/localtools-studio/tools/firefighter-shift-calendar/)** — A/B/C & Kelly day 24h/48h duty schedules with `.ics` export.
+- **[DuPont 28-Day Rotating Shift Schedule Calculator](https://connerlivingston-ux.github.io/localtools-studio/tools/dupont-shift-schedule/)** — Plant Day/Night rotations & 7-day break `.ics` export.
+- **[Shift-Worker Couples Common Days Off Finder](https://connerlivingston-ux.github.io/localtools-studio/tools/couples-common-days-off/)** — Compare two rotations side by side & export shared days off.
 - **[eBay, Poshmark & Etsy 4×6" Thermal Label Crop Guide](https://connerlivingston-ux.github.io/localtools-studio/tools/thermal-label-cropper/)** — Exact marketplace crop regions & Rollo/Zebra/MUNBYN printer settings.
 - **[HTML Table & Markdown to CSV / JSON / Sheets Converter](https://connerlivingston-ux.github.io/localtools-studio/tools/html-table-to-excel/)** — Live table preview, CSV/JSON download & TSV copy.
 - **[SAM.gov Annual Renewal Date Calculator](https://connerlivingston-ux.github.io/localtools-studio/tools/sam-gov-renewal-calculator/)** — 60/45/30/14-day prep milestones with `.ics` calendar reminders.
