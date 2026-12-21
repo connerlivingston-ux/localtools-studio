@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Shift-Worker Couples Common Days Off Finder (2026–2027)</title>
+  <meta name="description" content="Compare two rotating shift schedules side by side (Panama 2-2-3, 3/4, 4/4, 24/48 Fire, 48/96 EMS, DuPont, Mon–Fri) to instantly find every shared day off and weekend together. Export .ics offline." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/couples-common-days-off/" />
+  <meta property="og:title" content="Free Shift-Worker Couples Common Days Off Finder" />
+  <meta property="og:description" content="Enter two rotating schedules and instantly see every day and weekend you both have off together — 100% free and offline." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/couples-common-days-off/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Shift-Worker Couples Common Days Off Finder",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free offline tool comparing two rotating shift schedules to highlight shared days off and weekends together with .ics export."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c2e; --border:#24344d; --text:#f1f5f9; --muted:#94a3b8; --both:#10b981; --p1:#38bdf8; --p2:#f472b6; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:940px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:0.9rem; }
+    .brand { color:var(--text); font-weight:800; margin-left:0 !important; }
+    .pill { display:inline-block; background:rgba(16,185,129,.18); color:#6ee7b7; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; }
+    h1 { font-size:2rem; line-height:1.2; margin:12px 0; }
+    h2 { font-size:1.2rem; margin:0 0 10px; color:#5eead4; }
+    .lead { color:var(--muted); font-size:1.02rem; margin:0 0 22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:18px; }
+    .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:14px; }
+    .person-box { background:#09101c; border:1px solid var(--border); border-radius:11px; padding:14px; }
+    .person-box h3 { margin:0 0 10px; font-size:0.94rem; }
+    label { display:block; font-size:0.75rem; color:var(--muted); font-weight:600; margin:8px 0 4px; text-transform:uppercase; letter-spacing:0.04em; }
+    select, input { width:100%; background:#111c2e; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.88rem; }
+    .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    .btn { background:#10b981; color:#041f18; font-weight:700; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; text-decoration:none; font-size:0.9rem; display:inline-block; }
+    .btn-gold { background:var(--amber); color:#2b1d00; }
+    .btn-outline { background:transparent; color:#5eead4; border:1px solid #2dd4bf; }
+    .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 8px; font-size:0.94rem; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:0.8rem; color:var(--muted); margin-top:6px; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:middle; }
+    .month-block { margin-top:18px; }
+    .month-title { font-weight:800; font-size:1rem; margin:0 0 8px; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .dow { text-align:center; font-size:0.72rem; color:var(--muted); font-weight:700; padding-bottom:3px; }
+    .day { border:1px solid var(--border); border-radius:8px; background:#09101c; padding:6px 4px; text-align:center; font-size:0.76rem; color:var(--muted); min-height:48px; }
+    .day.blank { background:transparent; border-color:transparent; }
+    .day.both-off { background:rgba(16,185,129,.28); border-color:#34d399; color:#ecfdf5; font-weight:700; }
+    .day.one-on { background:#111c2e; }
+    .day .tag { display:block; font-size:0.62rem; margin-top:2px; }
+    .cta-box { background:linear-gradient(135deg,rgba(14,124,114,.3),rgba(17,28,46,.95)); border:1px solid #2dd4bf; }
+    footer { border-top:1px solid var(--border); padding-top:20px; margin-top:32px; color:var(--muted); font-size:0.85rem; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../syncora/">Syncora App</a>
+        <a href="../panama-shift-calculator/">Panama 2-2-3</a>
+        <a href="../firefighter-shift-calendar/">Fire 24/48</a>
+        <a href="../dupont-shift-schedule/">DuPont 28-Day</a>
+      </div>
+    </nav>
+
+    <span class="pill">Couples &amp; Crew Tool &bull; 100% Offline</span>
+    <h1>Free Shift-Worker Couples Common Days Off Finder</h1>
+    <p class="lead">Juggling two rotating schedules? Pick both rotations below to highlight every single day — and weekend day — you both have free together. Zero accounts, zero cloud uploads.</p>
+
+    <section class="card">
+      <div class="pair">
+        <div class="person-box" style="border-top:3px solid var(--p1);">
+          <h3 style="color:var(--p1);">Person 1</h3>
+          <label for="p1Name">Name</label>
+          <input id="p1Name" type="text" value="Alex" maxlength="20" />
+          <label for="p1Pat">Rotation</label>
+          <select id="p1Pat">
+            <option value="panama223" selected>2-2-3 Panama</option>
+            <option value="threeOnFourOff">3 on / 4 off</option>
+            <option value="fourOnFourOff">4 on / 4 off</option>
+            <option value="fire2448">24/48 Fire/EMS</option>
+            <option value="ems4896">48/96 EMS/Fire</option>
+            <option value="dupont28">DuPont 28-Day</option>
+            <option value="monfri">Mon–Fri Standard</option>
+          </select>
+          <label for="p1Start">First Shift Start</label>
+          <input id="p1Start" type="date" value="2026-12-21" />
+        </div>
+
+        <div class="person-box" style="border-top:3px solid var(--p2);">
+          <h3 style="color:var(--p2);">Person 2</h3>
+          <label for="p2Name">Name</label>
+          <input id="p2Name" type="text" value="Sam" maxlength="20" />
+          <label for="p2Pat">Rotation</label>
+          <select id="p2Pat">
+            <option value="panama223">2-2-3 Panama</option>
+            <option value="threeOnFourOff">3 on / 4 off</option>
+            <option value="fourOnFourOff">4 on / 4 off</option>
+            <option value="fire2448" selected>24/48 Fire/EMS</option>
+            <option value="ems4896">48/96 EMS/Fire</option>
+            <option value="dupont28">DuPont 28-Day</option>
+            <option value="monfri">Mon–Fri Standard</option>
+          </select>
+          <label for="p2Start">First Shift Start</label>
+          <input id="p2Start" type="date" value="2026-12-22" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <select id="months" style="width:140px;">
+          <option value="1">Next 1 Month</option>
+          <option value="3" selected>Next 3 Months</option>
+          <option value="6">Next 6 Months</option>
+        </select>
+        <button class="btn" id="dlIcs" type="button">Download Shared Days Off (.ics)</button>
+        <span id="status" style="color:#6ee7b7;font-size:0.86rem;"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--both);"></span>Both OFF Together</span>
+        <span><span class="dot" style="background:#1e293b;border:1px solid var(--border);"></span>1 or Both Working</span>
+      </div>
+      <div id="calendars"></div>
+    </section>
+
+    <section class="card cta-box">
+      <h2>Keep Both Schedules Synced Privately on Your iPhone</h2>
+      <p style="margin:0 0 14px;color:var(--muted);"><strong style="color:var(--text);">Syncora Calendar</strong> includes built-in <strong style="color:var(--text);">offline QR crew sharing</strong> (no cloud account needed), automatic <strong style="color:var(--text);">Common Days Off</strong> highlighting, and native <strong style="color:var(--text);">iOS 26 AlarmKit</strong> shift wake-ups with 5 alarm tones. Free core app; $9.99 once for Lifetime Pro.</p>
+      <a class="btn btn-gold" href="https://apps.apple.com/app/id6779418395" rel="noopener">Download Syncora on the App Store</a>
+      <a class="btn btn-outline" href="../../syncora/" style="margin-left:8px;">Learn More &rarr;</a>
+    </section>
+
+    <footer>
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../syncora/">Syncora Calendar</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+  <script>
+    const PANAMA = [1,1,0,0,1,1,1,0,0,1,1,0,0,0];
+    const DUPONT = [1,1,1,1,0,0,0,1,1,1,0,1,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0];
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+    const ymdCompact = (dt) => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+    const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    function parseLocal(s) {
+      const [y,m,d] = (s || '2026-12-21').split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function isWorking(pat, startDt, targetDt) {
+      if (pat === 'monfri') {
+        const dow = targetDt.getDay();
+        return dow >= 1 && dow <= 5;
+      }
+      const diff = Math.round((targetDt - startDt) / 86400000);
+      if (diff < 0) return false;
+      if (pat === 'panama223') return PANAMA[diff % 14] === 1;
+      if (pat === 'threeOnFourOff') return (diff % 7) < 3;
+      if (pat === 'fourOnFourOff') return (diff % 8) < 4;
+      if (pat === 'fire2448') return (diff % 3) === 0;
+      if (pat === 'ems4896') return (diff % 6) < 2;
+      if (pat === 'dupont28') return DUPONT[diff % 28] === 1;
+      return false;
+    }
+
+    function compute() {
+      const p1Start = parseLocal(document.getElementById('p1Start').value);
+      const p2Start = parseLocal(document.getElementById('p2Start').value);
+      const p1Pat = document.getElementById('p1Pat').value;
+      const p2Pat = document.getElementById('p2Pat').value;
+      const months = Number(document.getElementById('months').value || 3);
+      const today = new Date(); today.setHours(0,0,0,0);
+      const start = p1Start < p2Start ? new Date(p1Start) : new Date(p2Start);
+      const viewStart = start > today ? start : today;
+      const end = new Date(viewStart.getFullYear(), viewStart.getMonth() + months, viewStart.getDate() - 1);
+
+      const map = new Map();
+      const shared = [];
+      let sharedWeekends = 0;
+      for (let cur = new Date(viewStart); cur <= end; cur.setDate(cur.getDate() + 1)) {
+        const dt = new Date(cur);
+        const w1 = isWorking(p1Pat, p1Start, dt);
+        const w2 = isWorking(p2Pat, p2Start, dt);
+        const bothOff = !w1 && !w2;
+        map.set(ymd(dt), { w1, w2, bothOff });
+        if (bothOff) {
+          shared.push(dt);
+          if (dt.getDay() === 0 || dt.getDay() === 6) sharedWeekends++;
+        }
+      }
+      return { viewStart, end, map, shared, sharedWeekends };
+    }
+
+    function render() {
+      const n1 = esc((document.getElementById('p1Name').value.trim() || 'P1').slice(0,4));
+      const n2 = esc((document.getElementById('p2Name').value.trim() || 'P2').slice(0,4));
+      const { viewStart, end, map, shared, sharedWeekends } = compute();
+      document.getElementById('stats').innerHTML =
+        `<div><strong style="color:#6ee7b7;">${shared.length}</strong> Shared Days Off</div><div><strong style="color:#fde68a;">${sharedWeekends}</strong> Weekend Days Off Together</div><div>Range: <strong>${ymd(viewStart)}</strong> to <strong>${ymd(end)}</strong></div>`;
+
+      const container = document.getElementById('calendars');
+      container.innerHTML = '';
+      let mCur = new Date(viewStart.getFullYear(), viewStart.getMonth(), 1);
+      const mEnd = new Date(end.getFullYear(), end.getMonth(), 1);
+      const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      while (mCur <= mEnd) {
+        const block = document.createElement('div');
+        block.className = 'month-block';
+        const title = document.createElement('div');
+        title.className = 'month-title';
+        title.textContent = mCur.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        block.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'cal-grid';
+        dows.forEach((w) => {
+          const el = document.createElement('div'); el.className = 'dow'; el.textContent = w; grid.appendChild(el);
+        });
+        for (let b = 0; b < mCur.getDay(); b++) {
+          const blank = document.createElement('div'); blank.className = 'day blank'; grid.appendChild(blank);
+        }
+        const dim = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 0).getDate();
+        for (let day = 1; day <= dim; day++) {
+          const cellDt = new Date(mCur.getFullYear(), mCur.getMonth(), day);
+          const info = map.get(ymd(cellDt));
+          const cell = document.createElement('div');
+          if (!info) {
+            cell.className = 'day';
+            cell.innerHTML = `${day}`;
+          } else if (info.bothOff) {
+            cell.className = 'day both-off';
+            cell.innerHTML = `${day}<span class="tag">BOTH OFF</span>`;
+          } else {
+            cell.className = 'day one-on';
+            const tag = info.w1 && info.w2 ? `${n1}+${n2}` : info.w1 ? `${n1} ON` : `${n2} ON`;
+            cell.innerHTML = `${day}<span class="tag">${tag}</span>`;
+          }
+          grid.appendChild(cell);
+        }
+        block.appendChild(grid);
+        container.appendChild(block);
+        mCur = new Date(mCur.getFullYear(), mCur.getMonth() + 1, 1);
+      }
+      document.getElementById('status').textContent = '';
+    }
+
+    document.getElementById('dlIcs').addEventListener('click', () => {
+      const { shared } = compute();
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//LocalTools Studio//Couples Common Days Off//EN',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:Common Days Off'
+      ];
+      shared.forEach((dt, i) => {
+        const endDt = new Date(dt); endDt.setDate(endDt.getDate() + 1);
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:syncora-off-${ymdCompact(dt)}-${i}@localtools-studio`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART;VALUE=DATE:${ymdCompact(dt)}`);
+        lines.push(`DTEND;VALUE=DATE:${ymdCompact(endDt)}`);
+        lines.push('SUMMARY:Common Day Off (Both Free)');
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'common-days-off.ics';
+      a.click();
+      document.getElementById('status').textContent = `Downloaded ${shared.length} shared days off!`;
+    });
+
+    ['p1Name','p1Pat','p1Start','p2Name','p2Pat','p2Start','months'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', render);
+      document.getElementById(id).addEventListener('input', render);
+    });
+    render();
+  </script>
+</body>
+</html>
