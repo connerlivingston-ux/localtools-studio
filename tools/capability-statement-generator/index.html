@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free 1-Page Federal Capability Statement Generator (PDF) | GovCon Template</title>
+  <meta name="description" content="Build a clean, buyer-ready 1-page federal Capability Statement PDF right in your browser with UEI, CAGE code, NAICS, certifications, past performance, and POC details. 100% free, offline, zero sign-up." />
+  <link rel="canonical" href="https://connerlivingston-ux.github.io/localtools-studio/tools/capability-statement-generator/" />
+  <meta property="og:title" content="Free 1-Page Federal Capability Statement Generator (PDF)" />
+  <meta property="og:description" content="Create and print a crisp 1-page GovCon Capability Statement with UEI, CAGE, NAICS, and SDVOSB/WOSB/8(a) certs. Private, offline, zero uploads." />
+  <meta property="og:url" content="https://connerlivingston-ux.github.io/localtools-studio/tools/capability-statement-generator/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Federal Capability Statement Generator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free offline browser tool to generate and print a 1-page federal contracting Capability Statement PDF with UEI, CAGE code, NAICS, certifications, core competencies, differentiators, and past performance."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --border: #24344d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --gold: #e8b838;
+      --doc-head: #0e4d3e;
+      --doc-accent: #e8b838;
+      --doc-sub: #0f624f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    .brand { color: var(--text); font-weight: 800; margin-left: 0 !important; }
+    .pill { display: inline-block; background: rgba(232,184,56,.18); color: #fde68a; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 12px 0 10px; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; color: #fde68a; }
+    .lead { color: var(--muted); font-size: 1rem; margin: 0 0 18px; max-width: 780px; }
+    .note { background: rgba(232,184,56,.12); border: 1px solid rgba(232,184,56,.45); border-radius: 10px; padding: 12px 15px; font-size: 0.85rem; color: #fde68a; margin-bottom: 20px; }
+
+    .layout { display: grid; grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); gap: 22px; align-items: start; }
+    @media (max-width: 940px) { .layout { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .field { margin-bottom: 12px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea, select {
+      width: 100%;
+      background: #09101c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #09101c;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: rgba(232,184,56,.2); color: #fde68a; border-color: var(--gold); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn { background: var(--gold); color: #2b1d00; font-weight: 800; padding: 10px 15px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ghost { background: transparent; color: #fde68a; border: 1px solid rgba(232,184,56,.5); font-weight: 700; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .status { font-size: 0.8rem; color: #6ee7b7; min-height: 18px; }
+
+    /* Live 1-page printable Capability Statement sheet */
+    .preview-shell { background: #1e293b; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .doc {
+      background: #ffffff;
+      color: #16221e;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,.35);
+      font-size: 9.2pt;
+      line-height: 1.42;
+    }
+    .doc-header {
+      background: var(--doc-head);
+      color: #ffffff;
+      padding: 18px 22px 15px;
+      border-bottom: 4px solid var(--doc-accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-kicker { font-size: 7pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #fde68a; margin-bottom: 3px; }
+    .doc-name { font-size: 19pt; font-weight: 900; line-height: 1.08; margin: 0; }
+    .doc-tagline { font-size: 9.2pt; color: #dce8e4; margin: 4px 0 0; max-width: 420px; }
+    .doc-codes {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 8.2pt;
+      min-width: 170px;
+    }
+    .doc-codes div { display: flex; justify-content: space-between; gap: 10px; }
+    .doc-codes strong { color: #fde68a; font-weight: 800; }
+
+    .doc-body { padding: 16px 22px 18px; }
+    .doc-certs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .doc-cert-badge {
+      background: #eaf3f0;
+      color: var(--doc-sub);
+      border: 1px solid #c2dbd3;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 7.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .doc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 600px) { .doc-grid { grid-template-columns: 1fr; } }
+    .doc-section { margin-bottom: 12px; break-inside: avoid; }
+    .doc-section h3 {
+      margin: 0 0 5px;
+      font-size: 8.8pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--doc-sub);
+      border-bottom: 1.5px solid var(--doc-accent);
+      padding-bottom: 2px;
+    }
+    .doc-section ul { margin: 0; padding-left: 16px; }
+    .doc-section li { margin-bottom: 3px; }
+    .doc-section p { margin: 0 0 4px; white-space: pre-line; }
+    .doc-box { background: #f4f7f6; border: 1px solid #d9e3e0; border-radius: 6px; padding: 10px 12px; margin-bottom: 11px; }
+    .doc-poc-line { margin-bottom: 2px; font-size: 8.6pt; word-break: break-word; }
+    .doc-foot {
+      border-top: 1px solid #d9e3e0;
+      margin-top: 8px;
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: #5b6b66;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: #fde68a; text-decoration: none; }
+
+    @media print {
+      @page { size: letter; margin: 0.35in; }
+      body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      .wrap { max-width: 100%; padding: 0; margin: 0; }
+      .layout { display: block; }
+      .preview-shell { background: transparent !important; border: none !important; padding: 0 !important; }
+      .doc { box-shadow: none !important; border-radius: 0 !important; width: 100%; }
+      .doc-header, .doc-cert-badge, .doc-box, .doc-codes { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="no-print">
+      <a class="brand" href="../../">&larr; LocalTools Studio</a>
+      <div>
+        <a href="../../govready/">GovReady App</a>
+        <a href="../sam-gov-renewal-calculator/">SAM Renewal Calc</a>
+        <a href="../panama-shift-calculator/">Shift Calc</a>
+        <a href="../html-table-to-excel/">Table Converter</a>
+      </div>
+    </nav>
+
+    <div class="no-print">
+      <span class="pill">Free GovCon Tool &bull; 100% Offline PDF</span>
+      <h1>Free 1-Page Federal Capability Statement Generator</h1>
+      <p class="lead">Build a clean, contracting-officer-ready Capability Statement right in your browser with your UEI, CAGE code, NAICS codes, socio-economic certifications, and past performance — zero sign-ups and zero uploads.</p>
+
+      <div class="note">
+        <strong>Privacy &amp; Independence Notice:</strong> Everything runs locally in your browser and saves only to your device (<code>localStorage</code>). Not affiliated with, endorsed by, or an official service of the U.S. government, SAM.gov, the VA, or the SBA.
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="card no-print" aria-label="Capability Statement Editor">
+        <div class="toolbar">
+          <h2 style="margin:0;">Company Details</h2>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="loadSample">Load Sample</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fName">Legal Business Name</label>
+          <input type="text" id="fName" placeholder="e.g., Summit Ridge Logistics LLC" />
+        </div>
+        <div class="field">
+          <label for="fTagline">Short Positioning Tagline</label>
+          <input type="text" id="fTagline" placeholder="e.g., Reliable facility maintenance &amp; rapid logistics support" />
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="fUei">UEI (12 chars)</label>
+            <input type="text" id="fUei" placeholder="ABCD1234EFGH" maxlength="12" />
+          </div>
+          <div class="field">
+            <label for="fCage">CAGE Code</label>
+            <input type="text" id="fCage" placeholder="9XYZ1" maxlength="8" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="fPrimaryNaics">Primary NAICS</label>
+            <input type="text" id="fPrimaryNaics" placeholder="561210" />
+          </div>
+          <div class="field">
+            <label for="fTheme">Header Color Theme</label>
+            <select id="fTheme">
+              <option value="forest">Federal Forest</option>
+              <option value="navy">Defense Navy</option>
+              <option value="slate">Executive Slate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fSecondaryNaics">Secondary NAICS Codes (comma-separated)</label>
+          <input type="text" id="fSecondaryNaics" placeholder="484110, 541611, 236220" />
+        </div>
+
+        <div class="field">
+          <label>Business Designations / Certifications</label>
+          <div class="chips" id="certChips"></div>
+        </div>
+
+        <div class="field">
+          <label for="fOverview">Executive Summary (1–2 sentences)</label>
+          <textarea id="fOverview" placeholder="Brief summary of who you serve, your specialty, and your readiness."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fCompetencies">Core Competencies (one bullet per line)</label>
+          <textarea id="fCompetencies" placeholder="Preventive facility maintenance&#10;Warehouse &amp; freight coordination&#10;On-site project supervision"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fDiffs">Differentiators (one bullet per line)</label>
+          <textarea id="fDiffs" placeholder="Veteran-owned leadership with rapid response SLAs&#10;Insured, bonded, and ready for federal procurement&#10;Transparent milestone reporting"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fPastPerf">Past Performance / Notable Projects (one per line)</label>
+          <textarea id="fPastPerf" placeholder="Regional Medical Center — HVAC &amp; grounds support (2024–2026)&#10;Metro Supply Co. — Multi-site freight logistics (2023–2025)"></textarea>
+        </div>
+
+        <h2 style="margin-top:16px;">Point of Contact</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="fPocName">Contact Name</label>
+            <input type="text" id="fPocName" placeholder="Jordan Miller" />
+          </div>
+          <div class="field">
+            <label for="fPocTitle">Title</label>
+            <input type="text" id="fPocTitle" placeholder="Managing Member" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" placeholder="bids@yourcompany.com" />
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone</label>
+            <input type="tel" id="fPhone" placeholder="(555) 234-5678" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fWebsite">Website</label>
+            <input type="url" id="fWebsite" placeholder="https://yourcompany.com" />
+          </div>
+          <div class="field">
+            <label for="fLocation">City, State</label>
+            <input type="text" id="fLocation" placeholder="Austin, TX" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="printBtn">Print / Save 1-Page PDF</button>
+          <button type="button" class="btn btn-ghost" id="copyBtn">Copy Plain Text</button>
+        </div>
+        <div class="status" id="statusMsg" aria-live="polite"></div>
+      </section>
+
+      <section class="preview-shell" aria-label="Live 1-Page Capability Statement Preview">
+        <div class="toolbar no-print">
+          <span style="font-size:0.84rem;font-weight:700;color:#cbd5e1;">Live 1-Page Preview (Print &rarr; Save as PDF)</span>
+          <button type="button" class="btn btn-sm" id="printBtnTop">Save PDF</button>
+        </div>
+
+        <article class="doc" id="docRoot">
+          <div class="doc-header">
+            <div>
+              <div class="doc-kicker">Capability Statement</div>
+              <h2 class="doc-name" id="pName">Your Company Name LLC</h2>
+              <p class="doc-tagline" id="pTagline">Mission-ready federal &amp; commercial support services.</p>
+            </div>
+            <div class="doc-codes">
+              <div><span>UEI:</span> <strong id="pUei">&mdash;</strong></div>
+              <div><span>CAGE:</span> <strong id="pCage">&mdash;</strong></div>
+              <div><span>Primary NAICS:</span> <strong id="pPrimaryNaics">&mdash;</strong></div>
+            </div>
+          </div>
+
+          <div class="doc-body">
+            <div class="doc-certs" id="pCerts"></div>
+
+            <div class="doc-section">
+              <h3>Company Overview</h3>
+              <p id="pOverview"></p>
+            </div>
+
+            <div class="doc-grid">
+              <div>
+                <div class="doc-section">
+                  <h3>Core Competencies</h3>
+                  <ul id="pCompetencies"></ul>
+                </div>
+                <div class="doc-section">
+                  <h3>Differentiators</h3>
+                  <ul id="pDiffs"></ul>
+                </div>
+                <div class="doc-section">
+                  <h3>Past Performance</h3>
+                  <ul id="pPastPerf"></ul>
+                </div>
+              </div>
+
+              <div>
+                <div class="doc-box">
+                  <div class="doc-section" style="margin-bottom:8px;">
+                    <h3>NAICS Codes</h3>
+                    <p id="pNaicsAll" style="font-size:8.6pt;"></p>
+                  </div>
+                  <div class="doc-section" style="margin-bottom:0;">
+                    <h3>Corporate Data</h3>
+                    <div class="doc-poc-line"><strong>Accepts:</strong> Gov. Purchase Cards &amp; ACH/EFT</div>
+                    <div class="doc-poc-line"><strong>UEI:</strong> <span id="pUei2">&mdash;</span></div>
+                    <div class="doc-poc-line"><strong>CAGE:</strong> <span id="pCage2">&mdash;</span></div>
+                    <div class="doc-poc-line" id="pLocWrap"><strong>Location:</strong> <span id="pLoc">&mdash;</span></div>
+                  </div>
+                </div>
+
+                <div class="doc-box" style="margin-bottom:0;">
+                  <div class="doc-section" style="margin-bottom:0;">
+                    <h3>Point of Contact</h3>
+                    <div class="doc-poc-line"><strong id="pPocName">Your Name</strong></div>
+                    <div class="doc-poc-line" id="pPocTitle">Managing Member</div>
+                    <div class="doc-poc-line" id="pEmail">email@company.com</div>
+                    <div class="doc-poc-line" id="pPhone">(555) 234-5678</div>
+                    <div class="doc-poc-line" id="pWebsite">https://company.com</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-foot">
+              <span id="pFootName">Capability Statement</span>
+              <span>Prepared for federal, state &amp; prime contracting buyers</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <section class="card no-print" style="border-color:var(--gold);margin-top:24px;">
+      <h2>Keep Your GovCon Binder, PDF Form Filler &amp; Capability Statement on Your iPhone</h2>
+      <p style="color:var(--muted);margin-top:0;"><strong style="color:var(--text);">GovReady Binder</strong> keeps your UEI, CAGE code, NAICS codes, SAM.gov renewal reminders, SDVOSB/VetCert docs, on-device PDF AcroForm auto-filler, and 1-page Capability Statement PDF exporter strictly offline on your iPhone — zero cloud uploads, $19.99 once for Lifetime Pro (no subscriptions).</p>
+      <a class="btn" href="https://apps.apple.com/app/id6780022562" rel="noopener">Download GovReady on the App Store</a>
+      <a class="btn btn-ghost" href="../sam-gov-renewal-calculator/" style="margin-left:8px;">SAM.gov Renewal Calculator &rarr;</a>
+      <a class="btn btn-ghost" href="../../govready/" style="margin-left:8px;">Free Checklist &rarr;</a>
+    </section>
+
+    <footer class="no-print">
+      &copy; 2026 LocalTools Studio &middot; <a href="../../">All Tools</a> &middot; <a href="../../govready/">GovReady Binder</a> &middot; <a href="../sam-gov-renewal-calculator/">SAM Renewal Calc</a> &middot; <a href="../../privacy/">Privacy</a>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'localtools_capability_statement_v1';
+    const CERT_OPTIONS = ['Small Business', 'SDVOSB', 'VOSB', '8(a)', 'WOSB', 'HUBZone', 'GSA Schedule'];
+    const THEMES = {
+      forest: { head: '#0e4d3e', accent: '#e8b838', sub: '#0f624f' },
+      navy: { head: '#13294b', accent: '#d4a72c', sub: '#1d3c6e' },
+      slate: { head: '#273444', accent: '#10b981', sub: '#334155' }
+    };
+
+    const SAMPLE = {
+      name: 'Summit Ridge Logistics LLC',
+      tagline: 'Agile facility support, preventive maintenance & regional freight coordination',
+      uei: 'ABCD1234EFGH',
+      cage: '9XYZ1',
+      primaryNaics: '561210',
+      secondaryNaics: '484110, 541611, 236220',
+      theme: 'forest',
+      certs: ['Small Business', 'SDVOSB', 'VOSB'],
+      overview: 'Summit Ridge Logistics LLC is a veteran-owned small business providing dependable facilities support, supply chain coordination, and project management services for federal agencies and prime contractors across the region.',
+      competencies: 'Preventive facility maintenance & light repair\nWarehouse staging, inventory & freight dispatch\nRapid-response emergency vendor coordination\nOn-site safety compliance & project supervision',
+      diffs: 'Veteran-led operations with disciplined QA checklists\nSingle point of contact and same-day dispatch response\nActive SAM.gov readiness and COI documentation\nCompetitive, transparent pricing with no surprise fees',
+      pastPerf: 'Regional Medical Supply Hub — Multi-site freight & staging (2024–2026)\nHeartland Business Park — Facilities maintenance & vendor oversight (2023–2025)\nPrime Subcontract Support — Emergency logistics surge delivery (2024)',
+      pocName: 'Jordan Miller',
+      pocTitle: 'Managing Member',
+      email: 'bids@summitridgelogistics.example',
+      phone: '(555) 234-5678',
+      website: 'https://summitridgelogistics.example',
+      location: 'Austin, TX'
+    };
+
+    const fieldMap = {
+      name: 'fName',
+      tagline: 'fTagline',
+      uei: 'fUei',
+      cage: 'fCage',
+      primaryNaics: 'fPrimaryNaics',
+      secondaryNaics: 'fSecondaryNaics',
+      theme: 'fTheme',
+      overview: 'fOverview',
+      competencies: 'fCompetencies',
+      diffs: 'fDiffs',
+      pastPerf: 'fPastPerf',
+      pocName: 'fPocName',
+      pocTitle: 'fPocTitle',
+      email: 'fEmail',
+      phone: 'fPhone',
+      website: 'fWebsite',
+      location: 'fLocation'
+    };
+
+    let state = loadInitialState();
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return { ...SAMPLE, ...parsed, certs: Array.isArray(parsed.certs) ? parsed.certs : SAMPLE.certs };
+          }
+        }
+      } catch {}
+      return { ...SAMPLE, certs: [...SAMPLE.certs] };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function setText(id, value, fallback) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = (value && String(value).trim()) ? String(value).trim() : (fallback || '');
+    }
+
+    function renderList(id, raw, fallback) {
+      const ul = document.getElementById(id);
+      if (!ul) return;
+      ul.innerHTML = '';
+      const lines = String(raw || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      const rows = lines.length ? lines : [fallback];
+      rows.forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderCertChips() {
+      const box = document.getElementById('certChips');
+      box.innerHTML = '';
+      CERT_OPTIONS.forEach((cert) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (state.certs.includes(cert) ? ' active' : '');
+        btn.textContent = cert;
+        btn.addEventListener('click', () => {
+          if (state.certs.includes(cert)) {
+            state.certs = state.certs.filter((c) => c !== cert);
+          } else {
+            state.certs = [...state.certs, cert];
+          }
+          saveState();
+          renderCertChips();
+          renderPreview();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function hydrateInputs() {
+      Object.entries(fieldMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = state[key] || '';
+      });
+      renderCertChips();
+    }
+
+    function renderPreview() {
+      const theme = THEMES[state.theme] || THEMES.forest;
+      const doc = document.getElementById('docRoot');
+      doc.style.setProperty('--doc-head', theme.head);
+      doc.style.setProperty('--doc-accent', theme.accent);
+      doc.style.setProperty('--doc-sub', theme.sub);
+
+      setText('pName', state.name, 'Your Company Name LLC');
+      setText('pTagline', state.tagline, 'Mission-ready federal & commercial support services.');
+      const uei = (state.uei || '').toUpperCase().trim() || '—';
+      const cage = (state.cage || '').toUpperCase().trim() || '—';
+      const prim = (state.primaryNaics || '').trim() || '—';
+      setText('pUei', uei);
+      setText('pCage', cage);
+      setText('pPrimaryNaics', prim);
+      setText('pUei2', uei);
+      setText('pCage2', cage);
+      setText('pLoc', state.location, '—');
+      setText('pFootName', state.name ? state.name + ' — Capability Statement' : 'Capability Statement');
+
+      const certsWrap = document.getElementById('pCerts');
+      certsWrap.innerHTML = '';
+      state.certs.forEach((cert) => {
+        const span = document.createElement('span');
+        span.className = 'doc-cert-badge';
+        span.textContent = cert;
+        certsWrap.appendChild(span);
+      });
+
+      setText('pOverview', state.overview, 'Add a concise 1–2 sentence executive summary describing your core specialty and readiness.');
+      renderList('pCompetencies', state.competencies, 'Add your primary services and technical capabilities');
+      renderList('pDiffs', state.diffs, 'Highlight what sets your team apart for government buyers');
+      renderList('pPastPerf', state.pastPerf, 'List relevant commercial, prime, or public-sector projects');
+
+      const secondary = String(state.secondaryNaics || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const naicsParts = [];
+      if (state.primaryNaics && state.primaryNaics.trim()) naicsParts.push('Primary: ' + state.primaryNaics.trim());
+      if (secondary.length) naicsParts.push('Secondary: ' + secondary.join(', '));
+      setText('pNaicsAll', naicsParts.join('\n'), 'Add primary and secondary NAICS codes.');
+
+      setText('pPocName', state.pocName, 'Point of Contact');
+      setText('pPocTitle', state.pocTitle, '');
+      setText('pEmail', state.email, '');
+      setText('pPhone', state.phone, '');
+      setText('pWebsite', state.website, '');
+      document.getElementById('pPocTitle').style.display = state.pocTitle ? 'block' : 'none';
+      document.getElementById('pEmail').style.display = state.email ? 'block' : 'none';
+      document.getElementById('pPhone').style.display = state.phone ? 'block' : 'none';
+      document.getElementById('pWebsite').style.display = state.website ? 'block' : 'none';
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2400);
+    }
+
+    Object.entries(fieldMap).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        state[key] = el.value;
+        saveState();
+        renderPreview();
+      });
+      el.addEventListener('change', () => {
+        state[key] = el.value;
+        saveState();
+        renderPreview();
+      });
+    });
+
+    document.getElementById('loadSample').addEventListener('click', () => {
+      state = { ...SAMPLE, certs: [...SAMPLE.certs] };
+      saveState();
+      hydrateInputs();
+      renderPreview();
+      showStatus('Sample profile loaded.');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state = {
+        name: '', tagline: '', uei: '', cage: '', primaryNaics: '', secondaryNaics: '',
+        theme: 'forest', certs: ['Small Business'], overview: '', competencies: '',
+        diffs: '', pastPerf: '', pocName: '', pocTitle: '', email: '', phone: '', website: '', location: ''
+      };
+      saveState();
+      hydrateInputs();
+      renderPreview();
+      showStatus('Cleared form.');
+    });
+
+    const triggerPrint = () => { window.print(); };
+    document.getElementById('printBtn').addEventListener('click', triggerPrint);
+    document.getElementById('printBtnTop').addEventListener('click', triggerPrint);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const lines = [
+        (state.name || 'Company Name').toUpperCase(),
+        state.tagline || '',
+        '',
+        'UEI: ' + ((state.uei || '').toUpperCase() || '—') + ' | CAGE: ' + ((state.cage || '').toUpperCase() || '—') + ' | Primary NAICS: ' + (state.primaryNaics || '—'),
+        state.secondaryNaics ? 'Secondary NAICS: ' + state.secondaryNaics : '',
+        state.certs.length ? 'Designations: ' + state.certs.join(', ') : '',
+        '',
+        'OVERVIEW',
+        state.overview || '',
+        '',
+        'CORE COMPETENCIES',
+        state.competencies || '',
+        '',
+        'DIFFERENTIATORS',
+        state.diffs || '',
+        '',
+        'PAST PERFORMANCE',
+        state.pastPerf || '',
+        '',
+        'POINT OF CONTACT',
+        [state.pocName, state.pocTitle].filter(Boolean).join(', '),
+        [state.email, state.phone, state.website, state.location].filter(Boolean).join(' | ')
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+      try {
+        await navigator.clipboard.writeText(lines.join('\n').trim());
+        showStatus('Copied plain-text summary!');
+      } catch {
+        showStatus('Copy failed — use Print / Save PDF instead.');
+      }
+    });
+
+    hydrateInputs();
+    renderPreview();
+  </script>
+</body>
+</html>
